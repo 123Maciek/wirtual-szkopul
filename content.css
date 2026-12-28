@@ -1,0 +1,46 @@
+/* Fail closed until stored session state and the current DOM are classified. */
+html:not([data-wv-ready]) body { visibility: hidden !important; opacity:0!important; pointer-events:none!important; }
+html:is([data-wv-blocked],[data-wv-statement-pending]) body > :not(#wv-host) { display: none !important; }
+#wv-host { visibility: visible !important; position: relative; z-index:2147483645; }
+[data-wv-hide] { display:none !important; }
+html[data-wv-active] :is([data-wv-score], [data-wv-score] *) { visibility:hidden !important; user-select:none !important; }
+:is(html[data-wv-active],[data-wv-active-row]) :is([data-wv-report="final"],[data-wv-report="unknown"]) { display:none !important; }
+html[data-wv-active] article:has(#submission-status-table) .row > div:has(>article>h4):not(:has(>article[data-wv-report="initial"])) { display:none !important; }
+html[data-wv-active] :is(article:has(#submission-status-table) .row>div,[id^="report"][id$="div"])>article:has(>h4):not([data-wv-report="initial"]) { display:none !important; }
+html[data-wv-active] #submission-status-table:not([data-wv-table]) { visibility:hidden !important; }
+:is(html[data-wv-active],[data-wv-active-row]) [id^="submission"][id$="-score"],
+:is(html[data-wv-active],[data-wv-active-row]) [id^="submission"][id$="-score"] * {visibility:hidden!important;user-select:none!important}
+html[data-wv-active] table:has(>thead>tr>th:is(.problem-name-column,[data-wv-task-name-column]))>tbody>tr>td:not(:nth-child(2)) .badge {visibility:hidden!important}
+:is(html[data-wv-active],[data-wv-active-row]) :is([data-wv-status],[id^="submission"][id$="-status"]):not([data-wv-safe-status]) {visibility:hidden!important}
+:is(html[data-wv-active],[data-wv-active-row]) :is([data-wv-status],[id^="submission"][id$="-status"]):not([data-wv-safe-status]) * {visibility:hidden!important}
+:is(html[data-wv-active],[data-wv-active-row]) [data-wv-initial-ok] {background:#bbeebb!important;--bs-table-bg:#bbeebb!important}
+:is(html[data-wv-active] tr,tr[data-wv-active-row]):has(>[data-wv-initial-ok])>[id^="submission"][id$="-margin"] {background:#bbeebb!important;background-image:linear-gradient(to right,#bbeebb,#fff)!important;--bs-table-bg:#bbeebb!important}
+:is(html[data-wv-active] tr,tr[data-wv-active-row]):not(:has(>[data-wv-safe-status]))>[id^="submission"][id$="-margin"] {visibility:hidden!important}
+html[data-wv-active] [data-wv-task-status] {display:none!important}
+[data-wv-task-name-column] {width:100%}
+/* Previous Olympic-mode extension may still be enabled. Conceal its generated
+   score/placeholder widgets during a virtual; its settings remain untouched. */
+:root[data-wv-active] body table [data-wv-score] :is([data-szo-best],[data-szo-task-mask]) {display:none!important}
+html[data-wv-active] :is(#notifications_dropdown,#notifications_panel,#notifications_table,#notifications_banner,#notifications_icon,.notifications,.notification-panel,#notifications,.notification-area,.user-notifications) {display:none!important}
+html[data-wv-active] [data-wv-guarded-form]:not([data-wv-form-ready]) {visibility:hidden!important}
+html[data-wv-active] form:has([name="problem_instance_id"]):not([data-wv-form-ready]) {visibility:hidden!important}
+.wv-start,.wv-result-button {font:600 12px/1.4 system-ui,sans-serif;border:0;border-radius:7px;padding:7px 12px;margin-left:14px;cursor:pointer;vertical-align:middle;background:#16a565;color:#fff}
+.wv-start:hover{background:#108751}.wv-result-button{background:#e3f3e9;color:#176a47}.wv-start:disabled{opacity:.5;cursor:default}
+.wv-round-done td{padding:16px!important}
+
+html[data-wv-active] :is(#hidden-reports, h4:has([data-bs-target="#hidden-reports"])),
+html[data-wv-active] article:has(#submission-status-table) .row > div:has(>article[data-wv-report]:not([data-wv-report="initial"])) {display:none!important}
+
+/* Fixed OIOIOI colours for preliminary statuses after score classes are removed. */
+:is(html[data-wv-active],[data-wv-active-row]) [data-wv-status-tone="initial-error"] {
+  --bs-table-bg:#ffbbbb!important; background:#ffbbbb!important;
+}
+:is(html[data-wv-active] tr,tr[data-wv-active-row]):has(>[data-wv-status-tone="initial-error"])>.submission__margin {
+  --bs-table-bg:#ffbbbb!important; background:linear-gradient(to right,#ffbbbb,#fff)!important;
+}
+:is(html[data-wv-active],[data-wv-active-row]) [data-wv-status-tone="compilation-error"] {
+  --bs-table-bg:#ffd894!important; background:#ffd894!important;
+}
+:is(html[data-wv-active] tr,tr[data-wv-active-row]):has(>[data-wv-status-tone="compilation-error"])>.submission__margin {
+  --bs-table-bg:#ffd894!important; background:linear-gradient(to right,#ffd894,#fff)!important;
+}

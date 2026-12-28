@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Wirtual Szkopuł",
+  "version": "1.0.11",
+  "description": "Jeden pięciogodzinny wirtual na rundę: zegar, osłona wyników i własna karta rezultatów.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "background": {
+    "service_worker": "background-worker.js"
+  },
+  "action": {
+    "default_title": "Wirtual Szkopuł",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://szkopul.edu.pl/*"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "js": [
+        "notification-guard.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://szkopul.edu.pl/*"
+      ],
+      "run_at": "document_start",
+      "css": [
+        "content.css"
+      ],
+      "js": [
+        "shared.js",
+        "ui.js",
+        "contest-navigation.js",
+        "result-mask.js",
+        "auto-submit.js",
+        "content.js"
+      ]
+    }
+  ],
+  "host_permissions": [
+    "https://szkopul.edu.pl/*"
+  ],
+  "minimum_chrome_version": "120"
+}
